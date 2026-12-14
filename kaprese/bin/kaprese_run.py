@@ -222,7 +222,7 @@ class _SummaryTable:
     def __rich_console__(
         self, console: Console, options: ConsoleOptions
     ) -> RenderResult:
-        table = Table(title="kaprese running summary")
+        table = Table(title=self._title)
         table.add_column("#", justify="right")
         table.add_column("Engine", justify="left")
         table.add_column("Benchmark", justify="left")
