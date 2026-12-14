@@ -4,14 +4,12 @@ class Eval:
         self.total_count = 0
         self.correct_count = 0
 
-    @property
     def increase_total_count(self):
         self.total_count += 1
 
-    @property
     def increase_correct_count(self):
         self.correct_count += 1
-        self.increase_total_count
+        self.increase_total_count()
 
     @property
     def get_total_count(self):

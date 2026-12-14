@@ -17,8 +17,8 @@ def eval_cafe(output_directory) -> Eval:
             found_files = list(benchmark_dir.rglob("fixed.ml"))
 
             if len(found_files) == 0:
-                eval.increase_total_count
+                eval.increase_total_count()
             else:
-                eval.increase_correct_count
+                eval.increase_correct_count()
 
     return eval
