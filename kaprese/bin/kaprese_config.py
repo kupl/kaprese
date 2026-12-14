@@ -32,7 +32,12 @@ def main(
 
     if args.subcommand == "set":
         for setup in args.setup:
-            key, value = setup.split("=")
+            if "=" not in setup:
+                logger.warning(
+                    f"Invalid setup: {setup} (expected <key>=<value>, ignored)"
+                )
+                continue
+            key, value = setup.split("=", 1)
             if key not in SETTABLE_KEYS:
                 logger.warning(f"Invalid key: {key} ({value}, ignored)")
                 continue
