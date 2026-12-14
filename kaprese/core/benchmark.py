@@ -78,7 +78,8 @@ class Benchmark:
 
     def pull(self, *, force: bool = False) -> None:
         if not self.availability or force:
-            pull_image(self.image)
+            if pull_image(self.image) and force:
+                self.cleanup()
 
     def cleanup(self, *, delete_image: bool = False) -> None:
         logger.debug(f'Cleaning up benchmark "{self.name}"')
