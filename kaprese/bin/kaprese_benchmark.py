@@ -27,7 +27,7 @@ def main(
         "-d",
         "--detail",
         action="store_true",
-        help="show details of benchmarks (this make take some time)",
+        help="show details of benchmarks (this may take some time)",
     )
     list_parser.add_argument(
         "-q", "--quiet", action="store_true", help="only show names of benchmarks"
