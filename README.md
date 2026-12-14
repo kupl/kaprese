@@ -23,7 +23,7 @@ pip install kaprese
 
 ### Usage
 
-You can run `saver` engine on `flint-1` benchmark as follows:
+You can run the `saver` engine on the `flint-1` and `spearmint-1` benchmarks as follows:
 
 ```bash
 kaprese benchmark preset c

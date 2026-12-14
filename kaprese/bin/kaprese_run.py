@@ -352,11 +352,11 @@ def main(
     layout["summary"].update(Align.center(table, vertical="middle"))
 
     logger.removeHandler(logger.handlers[0])
-    pannel_console = PanelConsole()
-    handler = RichHandler(console=pannel_console, show_path=False)
+    panel_console = PanelConsole()
+    handler = RichHandler(console=panel_console, show_path=False)
     handler.setFormatter(logging.Formatter(fmt=FORMAT, datefmt=DATE_FORMAT))
     logger.addHandler(handler)
-    layout["log"].update(Panel(pannel_console, title="logs"))
+    layout["log"].update(Panel(panel_console, title="logs"))
 
     with Live(layout, console=console, screen=True, refresh_per_second=12.5):
         for engine, bench in product(engines, benchmarks):
@@ -399,7 +399,7 @@ def main(
             # Finish running
             row.run_done(result)
 
-        pannel_console.print(":party_popper: Done! Press Ctrl+C to exit.")
+        panel_console.print(":party_popper: Done! Press Ctrl+C to exit.")
         try:
             while True:
                 sleep(1)
