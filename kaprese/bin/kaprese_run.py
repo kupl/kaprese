@@ -1,6 +1,6 @@
 import argparse
 import logging
-from datetime import datetime
+from datetime import datetime, timedelta
 from itertools import product
 from time import sleep
 from typing import Literal, Union
@@ -165,8 +165,8 @@ class _Timer:
         if elapsed is None:
             return None
         else:
-            t, ms = str(elapsed).split(".")
-            return f"{t}.{ms[:2]}"
+            whole = timedelta(days=elapsed.days, seconds=elapsed.seconds)
+            return f"{whole}.{elapsed.microseconds // 10000:02d}"
 
 
 class _SummaryRow:
