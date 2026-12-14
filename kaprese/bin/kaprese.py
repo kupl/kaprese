@@ -48,7 +48,6 @@ def main(argv: Optional[List[str]] = None) -> None:
         help="run engines on benchmarks",
     )
 
-    subparsers.add_parser("evals", add_help=False, help="eval engines")
     eval_parser = subparsers.add_parser(
         "eval",
         add_help=False,
