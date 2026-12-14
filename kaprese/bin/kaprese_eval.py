@@ -54,8 +54,7 @@ def main(
                 str(eval_result.get_correct_count),
                 f"{eval_result.accuracy:.2%}",
             )
-
-        console.print(table)
+            console.print(table)
 
     else:
         parser.print_help()
