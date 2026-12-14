@@ -41,9 +41,13 @@ kaprese run -b flint-1 spearmint-1 -e saver
 | :----- | :---------- |
 | `config` | command to configure kaprese |
 | `benchmark`        | command to do something about benchmark     |
+| `benchmarks` | shortcut for `benchmark list` |
 | `engine`    | command to do something about engine |
+| `engines` | shortcut for `engine list` |
 | `run`    | command to run APR tools on benchmarks |
 | `eval` | command to evaluate the results |
+| `--kaprese-config <dir>` | path to kaprese config directory (default=`~/.kaprese`) |
+| `-v`, `--version` | command to show version |
 | `-h`, `--help`    | command to show help |
 
 ## Benchmarks and Engines
