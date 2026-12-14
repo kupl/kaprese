@@ -20,7 +20,7 @@ dependencies = [
     "rich>=13"
 ]
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
     "black>=23",
     "isort>=5"
