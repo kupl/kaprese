@@ -7,7 +7,7 @@ name = "kaprese"
 authors = [
     { name="Seokhyun Lee", email="gbvrcx@gmail.com" }
 ]
-description = "Project parser for Python"
+description = "Collection of APR tools by SAL (Software Analysis Lab) at Korea University"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
