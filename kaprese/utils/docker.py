@@ -91,7 +91,7 @@ def run_command(
             return None
         kwargs: dict[str, Any] = {}
         if command is not None:
-            kwargs["command"] = f'/bin/bash -c "{command}"'
+            kwargs["command"] = ["/bin/bash", "-c", command]
         if workdir is not None:
             kwargs["working_dir"] = workdir
         kwargs.update(
@@ -150,7 +150,7 @@ def run_command_stream(
         try:
             kwargs: dict[str, Any] = {}
             if command is not None:
-                kwargs["command"] = f'/bin/bash -c "{command}"'
+                kwargs["command"] = ["/bin/bash", "-c", command]
             if workdir is not None:
                 kwargs["working_dir"] = workdir
             if mount is not None:
