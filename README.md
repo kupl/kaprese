@@ -37,8 +37,9 @@ kaprese run -b flint-1 spearmint-1 -e saver
 
 `kaprese` provides the following options:
 
-| Benchmarks | Repository                                                                                |
-| :--------- | :---------------------------------------------------------------------------------------- |
+| Option | Description |
+| :----- | :---------- |
+| `config` | command to configure kaprese |
 | `benchmark`        | command to do something about benchmark     |
 | `engine`    | command to do something about engine |
 | `run`    | command to run APR tools on benchmarks |
