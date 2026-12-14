@@ -52,7 +52,7 @@ def main(
             table.add_row(
                 str(eval_result.get_total_count),
                 str(eval_result.get_correct_count),
-                f"{eval_result.accuracy:.2f}%",
+                f"{eval_result.accuracy:.2%}",
             )
 
         console.print(table)
