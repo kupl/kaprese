@@ -14,14 +14,14 @@ DATE_FORMAT = "[%X]"
 
 _log_level = os.environ.get("LOG_LEVEL", "WARNING").upper()
 
-_hander = RichHandler(
+_handler = RichHandler(
     console=console,
     show_path=_log_level == "DEBUG",
 )
-_hander.setFormatter(logging.Formatter(fmt=FORMAT, datefmt=DATE_FORMAT))
+_handler.setFormatter(logging.Formatter(fmt=FORMAT, datefmt=DATE_FORMAT))
 
 logger = logging.getLogger("kaprese")
-logger.addHandler(_hander)
+logger.addHandler(_handler)
 logger.setLevel(_log_level)
 
 
