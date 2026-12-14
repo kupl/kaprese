@@ -1,5 +1,4 @@
 import argparse
-import json
 import sys
 
 from rich.table import Table
@@ -64,7 +63,7 @@ def main(
         if engine is None:
             console.print(f'Engine "{args.engine}" not found')
             sys.exit(1)
-        console.print(json.dumps(engine.dump(), indent=4))
+        console.print_json(data=engine.dump(), indent=4)
 
     elif args.subcommand == "preset":
         if len(args.preset) == 0:
