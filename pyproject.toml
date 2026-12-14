@@ -13,6 +13,8 @@ requires-python = ">=3.12"
 license = "MIT"
 classifiers = [
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
     "Operating System :: OS Independent",
 ]
 dynamic = ["version"]
@@ -34,8 +36,8 @@ test = [
 "Homepage" = "https://github.com/kupl/kaprese"
 "Bug Tracker" = "https://github.com/kupl/kaprese/issues"
 
-[tool.hatch.version]
-path = "kaprese/__init__.py"
-
 [project.scripts]
 kaprese = "kaprese.bin.kaprese:main"
+
+[tool.hatch.version]
+path = "kaprese/__init__.py"
