@@ -144,7 +144,7 @@ class Runner:
                             "Runner(%s, %s) %s",
                             self.engine.name,
                             self.benchmark.name,
-                            line.decode().strip("\n"),
+                            line.decode(errors="replace").strip("\n"),
                         )
 
             if delete_runner:
