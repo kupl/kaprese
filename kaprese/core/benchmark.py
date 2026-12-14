@@ -78,7 +78,8 @@ class Benchmark:
 
     def pull(self, *, force: bool = False) -> None:
         if not self.availability or force:
-            pull_image(self.image)
+            if pull_image(self.image) and force:
+                self.cleanup()
 
     def cleanup(self, *, delete_image: bool = False) -> None:
         logger.debug(f'Cleaning up benchmark "{self.name}"')
@@ -118,8 +119,8 @@ class Benchmark:
         benchmark_file.unlink()
 
     @classmethod
-    def load(cls, name: str) -> Benchmark | None:
-        benchmark_file = _get_benchmark_path() / f"{name}.json"
+    def load(cls, name: str, path: Path | None = None) -> Benchmark | None:
+        benchmark_file = (path or _get_benchmark_path()) / f"{name}.json"
         if not benchmark_file.exists():
             return None
         return cls(**json.loads(benchmark_file.read_text()))
@@ -140,7 +141,7 @@ def all_benchmarks(path: Path | None = None) -> list[Benchmark]:
         [
             benchmark
             for benchmark_file in path.glob("*.json")
-            if (benchmark := Benchmark.load(benchmark_file.stem)) is not None
+            if (benchmark := Benchmark.load(benchmark_file.stem, path=path)) is not None
         ]
         if path.exists()
         else []
