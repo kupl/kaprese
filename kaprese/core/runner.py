@@ -116,7 +116,7 @@ class Runner:
                 self._start_time,
             )
 
-            runner_image_tag = f"{self.engine.image}:{self.benchmark.name}"
+            runner_image_tag = self._runner_image_tag
 
             logger.info(
                 'Running benchmark "%s" with engine "%s"',
