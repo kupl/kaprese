@@ -35,7 +35,7 @@ class _Configure(metaclass=Singleton):
 
     @CONFIG_PATH.setter
     def CONFIG_PATH(self, value: Union[Path, str]) -> None:
-        value = Path(value)
+        value = Path(value).expanduser()
         logger.info(f"Setting config path: {value}")
         self._config_path = value
         self._reload()
