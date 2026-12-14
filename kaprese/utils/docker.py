@@ -11,6 +11,7 @@ from docker.errors import (  # type: ignore
     ImageNotFound,
 )
 from docker.models.containers import Container  # type: ignore
+from docker.utils import parse_repository_tag  # type: ignore
 
 from kaprese.core.config import CONFIGURE
 from kaprese.utils.logging import logger
@@ -30,7 +31,8 @@ def image_exists(name: str) -> bool:
 
 def pull_image(name: str) -> bool:
     client = get_docker_client()
-    repo, tag = name.split(":") if ":" in name else (name, "latest")
+    repo, tag = parse_repository_tag(name)
+    tag = tag or "latest"
     logger.debug('Pulling image "%s:%s"', repo, tag)
     try:
         return client.images.pull(repo, tag) is not None  # type: ignore
