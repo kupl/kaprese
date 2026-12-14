@@ -43,8 +43,8 @@ class Engine:
         )
 
     @classmethod
-    def load(cls, name: str) -> Engine | None:
-        engine_file = _get_engine_path() / f"{name}.json"
+    def load(cls, name: str, path: Path | None = None) -> Engine | None:
+        engine_file = (path or _get_engine_path()) / f"{name}.json"
         if not engine_file.exists():
             return None
         data = json.loads(engine_file.read_text())
@@ -74,5 +74,5 @@ def all_engines(path: Path | None = None) -> list[Engine]:
     return [
         engine
         for engine_file in path.glob("*.json")
-        if (engine := Engine.load(engine_file.stem)) is not None
+        if (engine := Engine.load(engine_file.stem, path=path)) is not None
     ]
