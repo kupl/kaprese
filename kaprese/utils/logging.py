@@ -12,7 +12,11 @@ from kaprese.utils.console import console
 FORMAT = "%(message)s"
 DATE_FORMAT = "[%X]"
 
-_log_level = os.environ.get("LOG_LEVEL", "WARNING").upper()
+_DEFAULT_LOG_LEVEL = "WARNING"
+_raw_log_level = os.environ.get("LOG_LEVEL", _DEFAULT_LOG_LEVEL)
+_log_level = _raw_log_level.upper()
+if _log_level not in logging.getLevelNamesMapping():
+    _log_level = _DEFAULT_LOG_LEVEL
 
 _handler = RichHandler(
     console=console,
@@ -23,6 +27,10 @@ _handler.setFormatter(logging.Formatter(fmt=FORMAT, datefmt=DATE_FORMAT))
 logger = logging.getLogger("kaprese")
 logger.addHandler(_handler)
 logger.setLevel(_log_level)
+if _log_level != _raw_log_level.upper():
+    logger.warning(
+        'Unknown LOG_LEVEL "%s", falling back to %s', _raw_log_level, _DEFAULT_LOG_LEVEL
+    )
 
 
 @contextmanager
