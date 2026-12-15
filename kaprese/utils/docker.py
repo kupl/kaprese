@@ -143,11 +143,11 @@ def run_command_stream(
     client = get_docker_client()
 
     result = DockerStreamResult()
-    if not image_exists(image):
-        logger.debug('Image "%s" does not exist', image)
-        yield result
-    else:
-        try:
+    container: Container | None = None
+    try:
+        if not image_exists(image):
+            logger.debug('Image "%s" does not exist', image)
+        else:
             kwargs: dict[str, Any] = {}
             if command is not None:
                 kwargs["command"] = ["/bin/bash", "-c", command]
@@ -155,29 +155,31 @@ def run_command_stream(
                 kwargs["working_dir"] = workdir
             if mount is not None:
                 kwargs["volumes"] = _make_mount_dict(mount)
-            kwargs.update(
-                {
-                    "stdout": True,
-                    "stderr": True,
-                    "remove": False,
-                    "detach": True,
-                }
-            )
-            container: Container = client.containers.run(image, **kwargs)  # type: ignore
-
+            container = client.containers.create(image, **kwargs)  # type: ignore
+            container.start()  # type: ignore
             result.stream = cast(
                 Generator[bytes, None, None],
                 container.logs(stream=True),  # type: ignore
             )
-            yield result
-            container.stop()  # type: ignore
+    except (ContainerError, APIError) as e:
+        logger.debug('Failed to run command "%s" in image "%s"', command, image)
+        logger.debug(e)
+
+    try:
+        yield result
+        if container is not None and result.stream is not None:
             container_status = cast(dict[str, Any], container.wait())  # type: ignore
             result.return_code = container_status["StatusCode"]
-            container.remove()  # type: ignore
-        except ContainerError as e:
-            logger.debug('Failed to run command "%s" in image "%s"', command, image)
-            logger.debug(e)
-    return None
+    finally:
+        # Always tear the container down, even when the caller stops consuming
+        # the stream early (e.g. Ctrl+C) or the container failed to start.
+        if container is not None:
+            try:
+                container.stop()  # type: ignore
+                container.remove(force=True)  # type: ignore
+            except APIError as e:
+                logger.debug('Failed to clean up container "%s"', container.id)
+                logger.debug(e)
 
 
 @contextmanager
