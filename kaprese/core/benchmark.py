@@ -62,9 +62,15 @@ class Benchmark:
                 out = out.strip()
                 data = {
                     key.strip('"'): value.strip('"')
-                    for key, value in [line.split("=") for line in out.split("\n")]
+                    for key, value in [
+                        line.split("=", 1) for line in out.split("\n") if "=" in line
+                    ]
                 }
-                out = f"{data['ID']}:{data['VERSION_ID']}"
+                out = (
+                    f"{data['ID']}:{data['VERSION_ID']}"
+                    if "VERSION_ID" in data
+                    else data.get("ID")
+                )
             self._os = out
         return self._os
 
